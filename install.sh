@@ -36,10 +36,10 @@ dot() {
 
 	init_once
 
-	. $EXT_SH
+	. $DOT_DIR/$EXT_SH
 
 	# list all dot_(*) functions in ext.sh
-	local exts=($(grep "^dot_" $EXT_SH | sed 's/^dot_\([a-zA-Z0-9_-]*\)\(\).*/\1/'))
+	local exts=($(grep "^dot_" $DOT_DIR/$EXT_SH | sed 's/^dot_\([a-zA-Z0-9_-]*\)\(\).*/\1/'))
 	local extn=${#exts[@]}
 
 	# declare ext iterator
