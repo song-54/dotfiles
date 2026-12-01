@@ -105,6 +105,9 @@ dot() {
 		local i=$2
 
 		if [ ${ext_select[i]} -eq $SELECT_TO_INSTALL ]; then
+			$ECHO
+			$ECHO "$BOLD=== ${ext} ==============================$NC"
+			$ECHO
 			unset -f install
 			dot_$ext
 
