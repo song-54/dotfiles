@@ -114,7 +114,9 @@ dot() {
 			if [[ $(type -t "install") == "function" ]]; then
 				eval "$(declare -f install)" >/dev/null
 				declare -f install | sed '1d'
+				pushd . >/dev/null
 				install
+				popd >/dev/null
 			else
 				$ECHO "[>] $PKGMAN_INSTALL $ext"
 				$PKGMAN_INSTALL $ext
