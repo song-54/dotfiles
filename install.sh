@@ -1,10 +1,29 @@
-. common.sh
+init_once() {
+	if [ -n "$DOT_INIT_ONCE" ]; then
+		return 0
+	fi
+	DOT_INIT_ONCE=1
 
-detect_pkgman() {
+	# Get directory that this script is in
+	pushd . >/dev/null
+	cd $(dirname "$0")
+	DOT_DIR=$(pwd)
+	DOT_DIR_R=$(dirs -p | sed -e 's/^~\///;q')
+	popd >/dev/null
+
+	. $DOT_DIR/common.sh
+
+	# setup dir
+	BIN_DIR=$HOME/.bin
+	INSTALL_DIR=$HOME/.bin/install
+	mkdir $BIN_DIR 2>/dev/null
+	mkdir $INSTALL_DIR 2>/dev/null
+
+	# detect pkgman
 	if [[ "$OSTYPE" == "darwin"* ]]; then
-		echo "brew install"
+		PKGMAN_INSTALL="brew install"
 	elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
-		echo "sudo apt install"
+		PKGMAN_INSTALL="sudo apt install"
 	else
 		echo 1>&2 "Unknown OS $OSTYPE"
 		exit 1
@@ -14,22 +33,10 @@ detect_pkgman() {
 dot() {
 	local EXT_SH=$1
 	local EXT_DEFAULT=$2
-	local PKGMAN_INSTALL=$(detect_pkgman)
+
+	init_once
 
 	. $EXT_SH
-
-	# Get directory that this script is in
-	pushd . >/dev/null
-	cd $(dirname "$0")
-	local DOT_DIR=$(pwd)
-	local DOT_DIR_R=$(dirs -p | sed -e 's/^~\///;q')
-	popd >/dev/null
-
-	# setup dir
-	local BIN_DIR=$HOME/.bin
-	local INSTALL_DIR=$HOME/.bin/install
-	mkdir $BIN_DIR 2>/dev/null
-	mkdir $INSTALL_DIR 2>/dev/null
 
 	# list all dot_(*) functions in ext.sh
 	local exts=($(grep "^dot_" $EXT_SH | sed 's/^dot_\([a-zA-Z0-9_-]*\)\(\).*/\1/'))
