@@ -192,7 +192,8 @@ link() {
 		fi
 	}"
 	eval "install() {
-		ln -s '$src' '$dst'
+		mkdir -p -- \"\$(dirname -- '$dst')\" &&
+			ln -s -- '$src' '$dst'
 	}"
 }
 
