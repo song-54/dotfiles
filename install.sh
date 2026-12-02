@@ -23,7 +23,12 @@ init_once() {
 	if [[ "$OSTYPE" == "darwin"* ]]; then
 		PKGMAN_INSTALL="brew install"
 	elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
-		PKGMAN_INSTALL="sudo apt install"
+		apt_update_once() {
+			exe sudo apt update
+			PKGMAN_INSTALL="sudo apt install"
+			$PKGMAN_INSTALL "$@"
+		}
+		PKGMAN_INSTALL="apt_update_once"
 	else
 		echo 1>&2 "Unknown OS $OSTYPE"
 		exit 1
