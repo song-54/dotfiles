@@ -16,6 +16,7 @@ init_once() {
 	# setup dir
 	PREFIX=$HOME/.local
 	mkdir $PREFIX $PREFIX/.bin $PREFIX/state 2>/dev/null
+	export PATH=$PREFIX/bin:$PATH
 
 	# detect pkgman
 	if [[ "$OSTYPE" == "darwin"* ]]; then
