@@ -14,10 +14,8 @@ init_once() {
 	. $DOT_DIR/common.sh
 
 	# setup dir
-	BIN_DIR=$HOME/.bin
-	INSTALL_DIR=$HOME/.bin/install
-	mkdir $BIN_DIR 2>/dev/null
-	mkdir $INSTALL_DIR 2>/dev/null
+	PREFIX=$HOME/.local
+	mkdir $PREFIX $PREFIX/.bin $PREFIX/state 2>/dev/null
 
 	# detect pkgman
 	if [[ "$OSTYPE" == "darwin"* ]]; then
@@ -210,8 +208,7 @@ link() {
 # - Env
 #   - $DOT_DIR     : dotfiles directory
 #   - $DOT_DIR_R   : dotfiles directory relative to home
-#   - $BIN_DIR     : directory for executable
-#   - $INSTALL_DIR : directory for installation
+#   - $PREFIX      : directory to install. bin: executables, share: installation
 #   - $PKGMAN_INSTALL : package manager installation command
 
 dot ext/essential.sh true
