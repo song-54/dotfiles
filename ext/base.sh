@@ -20,11 +20,11 @@ dot_chruby() {
 		which chruby-exec
 	}
 	eval "install() {
-		cd $INSTALL_DIR
+		cd $PREFIX/share
 		wget -O chruby-$ver.tar.gz https://github.com/postmodern/chruby/archive/v$ver.tar.gz
 		tar -xzvf chruby-$ver.tar.gz
 		cd chruby-$ver/
-		sudo make install
+		PREFIX=$PREFIX make install
 	}"
 }
 
@@ -36,18 +36,18 @@ dot_ruby_install() {
 		command -v ruby-install
 	}
 	eval "install() {
-		cd $INSTALL_DIR
+		cd $PREFIX/share
 		wget https://github.com/postmodern/ruby-install/releases/download/v$ver/ruby-install-$ver.tar.gz
 		tar -xzvf ruby-install-$ver.tar.gz
 		cd ruby-install-$ver/
-		sudo make install
+		PREFIX=$PREFIX make install
 	}"
 }
 
 dot_starship() {
 	# https://starship.rs/
 	install() {
-		curl -sS https://starship.rs/install.sh | BIN_DIR=$BIN_DIR sh
+		curl -sS https://starship.rs/install.sh | BIN_DIR=$PREFIX/bin sh
 	}
 }
 
