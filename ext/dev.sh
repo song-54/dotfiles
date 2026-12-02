@@ -21,6 +21,5 @@ dot_uv() {
 	# https://docs.astral.sh/uv/getting-started/installation/
 	install() {
 		curl -LsSf https://astral.sh/uv/install.sh | sh
-		source $HOME/.local/bin/env
 	}
 }
