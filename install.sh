@@ -125,7 +125,7 @@ dot() {
 
 			if [[ $(type -t "install") == "function" ]]; then
 				eval "$(declare -f install)" >/dev/null
-				declare -f install | sed '1d'
+				declare -f install | sed '1d' # print install command
 				pushd . >/dev/null
 				install
 				popd >/dev/null
