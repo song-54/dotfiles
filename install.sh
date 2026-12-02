@@ -1,10 +1,34 @@
-. common.sh
+init_once() {
+	if [ -n "$DOT_INIT_ONCE" ]; then
+		return 0
+	fi
+	DOT_INIT_ONCE=1
 
-detect_pkgman() {
+	# Get directory that this script is in
+	pushd . >/dev/null
+	cd $(dirname "$0")
+	DOT_DIR=$(pwd)
+	DOT_DIR_R=$(dirs -p | sed -e 's/^~\///;q')
+	popd >/dev/null
+
+	. $DOT_DIR/common.sh
+
+	# setup dir
+	BIN_DIR=$HOME/.bin
+	INSTALL_DIR=$HOME/.bin/install
+	mkdir $BIN_DIR 2>/dev/null
+	mkdir $INSTALL_DIR 2>/dev/null
+
+	# detect pkgman
 	if [[ "$OSTYPE" == "darwin"* ]]; then
-		echo "brew install"
+		PKGMAN_INSTALL="brew install"
 	elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
-		echo "sudo apt install"
+		apt_update_once() {
+			exe sudo apt update
+			PKGMAN_INSTALL="sudo apt install"
+			$PKGMAN_INSTALL "$@"
+		}
+		PKGMAN_INSTALL="apt_update_once"
 	else
 		echo 1>&2 "Unknown OS $OSTYPE"
 		exit 1
@@ -14,25 +38,13 @@ detect_pkgman() {
 dot() {
 	local EXT_SH=$1
 	local EXT_DEFAULT=$2
-	local PKGMAN_INSTALL=$(detect_pkgman)
 
-	. $EXT_SH
+	init_once
 
-	# Get directory that this script is in
-	pushd . >/dev/null
-	cd $(dirname "$0")
-	local DOT_DIR=$(pwd)
-	local DOT_DIR_R=$(dirs -p | sed -e 's/^~\///;q')
-	popd >/dev/null
-
-	# setup dir
-	local BIN_DIR=$HOME/.bin
-	local INSTALL_DIR=$HOME/.bin/install
-	mkdir $BIN_DIR 2>/dev/null
-	mkdir $INSTALL_DIR 2>/dev/null
+	. $DOT_DIR/$EXT_SH
 
 	# list all dot_(*) functions in ext.sh
-	local exts=($(grep "^dot_" $EXT_SH | sed 's/^dot_\([a-zA-Z0-9_-]*\)\(\).*/\1/'))
+	local exts=($(grep "^dot_" $DOT_DIR/$EXT_SH | sed 's/^dot_\([a-zA-Z0-9_-]*\)\(\).*/\1/'))
 	local extn=${#exts[@]}
 
 	# declare ext iterator
@@ -105,13 +117,18 @@ dot() {
 		local i=$2
 
 		if [ ${ext_select[i]} -eq $SELECT_TO_INSTALL ]; then
+			$ECHO
+			$ECHO "$BOLD=== ${ext} ==============================$NC"
+			$ECHO
 			unset -f install
 			dot_$ext
 
 			if [[ $(type -t "install") == "function" ]]; then
 				eval "$(declare -f install)" >/dev/null
-				declare -f install | sed '1d'
+				declare -f install | sed '1d' # print install command
+				pushd . >/dev/null
 				install
+				popd >/dev/null
 			else
 				$ECHO "[>] $PKGMAN_INSTALL $ext"
 				$PKGMAN_INSTALL $ext
