@@ -51,7 +51,8 @@ function lazy() {
 }
 
 _init_ruby() {
-	[[ -s /usr/local/share/chruby/chruby.sh ]] && source /usr/local/share/chruby/chruby.sh && \
+	local prefix="$HOME/.local/"
+	[[ -s $prefix/share/chruby/chruby.sh ]] && source $prefix/share/chruby/chruby.sh && \
 	chruby ruby
 }
 
