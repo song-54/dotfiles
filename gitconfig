@@ -12,4 +12,5 @@
 	wt=worktree
 [push]
 	default = simple
-
+[init]
+	defaultBranch = main
