@@ -3,9 +3,9 @@ description: zenith. plan, organize, research, and execute complex tasks.
 effort: high
 
 .codex:
-  model: gpt-6-astra
+  model: gpt-6.2-astra
 .claude:
-  model: claude-fable-5-1
+  model: claude-fable-5-2
 
 instruction: |
   Confirm the scope and completion criteria of the assigned task.
